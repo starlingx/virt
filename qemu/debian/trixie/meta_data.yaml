@@ -1,7 +1,8 @@
 ---
 debname: qemu
 debver: 1:10.0.13+ds-0+deb13u1
-archive: https://snapshot.debian.org/archive/debian/20260925T082640Z/pool/main/q/qemu/
+archive: https://snapshot.debian.org/archive/debian/20261116T082553Z/pool/main/q/qemu/
+dsc_sha256: a426c892e5369058c3423816c8625bc8010bb5a58ece57261f62b64ee4d765ad
 revision:
   dist: $STX_DIST
   GITREVCOUNT:
