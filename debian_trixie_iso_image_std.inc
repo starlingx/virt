@@ -1,10 +1,4 @@
 #libvirt
-libvirt-clients
-libvirt-daemon
-libvirt-daemon-driver-lxc
-libvirt-daemon-driver-qemu
-libvirt-daemon-driver-storage-gluster
-libvirt-login-shell
 libvirt0
 
 #qemu
