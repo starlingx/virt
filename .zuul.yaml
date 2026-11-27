@@ -5,13 +5,13 @@
       - stx-release-notes-jobs
     check:
       jobs:
-        - starlingx-common-tox-pep8
-        - starlingx-common-tox-linters
+        - stx-virt-tox-pep8
+        - stx-virt-tox-linters
         - stx-virt-pylint
     gate:
       jobs:
-        - starlingx-common-tox-pep8
-        - starlingx-common-tox-linters
+        - stx-virt-tox-pep8
+        - stx-virt-tox-linters
         - stx-virt-pylint
     post:
       jobs:
@@ -161,11 +161,27 @@
         q-metering: false
         q-svc: false
 
+- job:
+    name: stx-virt-tox-linters
+    parent: tox
+    description: |
+      Run linters (bashate, yamllint) on Trixie / Python 3.13
+    nodeset: debian-trixie-8GB
+    vars:
+      tox_envlist: linters
+- job:
+    name: stx-virt-tox-pep8
+    parent: tox
+    description: |
+      Check conformance with pep8 on Trixie / Python 3.13
+    nodeset: debian-trixie-8GB
+    vars:
+      tox_envlist: pep8
 # Try this as a tox-based job with a minimal functional target in tox.ini
 - job:
     name: stx-virt-pylint
     parent: tox
-    nodeset: debian-bullseye
+    nodeset: debian-trixie-8GB
     required-projects:
       - starlingx/config
     vars:
